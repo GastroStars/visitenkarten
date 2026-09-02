@@ -258,10 +258,14 @@
     letter-spacing: .175em; text-transform: uppercase;
     color: var(--rauch);
   }
+  /* Lieber umbrechen als abschneiden. Eine halbe E-Mail-Adresse sieht kaputt
+     aus und nuetzt niemandem. Mit break-word bricht nur, was sonst nicht passt,
+     die Telefonnummer bleibt also auf einer Zeile. */
   .tat__wert {
     font-size: 16.5px;
     font-variant-numeric: tabular-nums;
-    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    overflow-wrap: break-word;
+    min-width: 0;
   }
   .tat__pfeil {
     width: 17px; height: 17px; margin-left: auto; flex: none;
@@ -336,6 +340,7 @@
      eine Textzeile, ist als Fingerziel aber 44 Pixel hoch. */
   .anschrift {
     margin: -12px -8px; padding: 12px 8px;
+    min-height: 44px;
     font-size: 13px; color: var(--rauch);
     text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
     align-self: flex-start; border-radius: 8px;
@@ -395,7 +400,7 @@
           <span class="tat__kreis"><svg class="tat__symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.2" width="18" height="13.6" rx="2.4"/><path d="m3.6 6.6 8.4 5.9 8.4-5.9"/></svg></span>
           <span class="tat__text">
             <span class="tat__marke">E-Mail schreiben</span>
-            <span class="tat__wert">marketing@gastrostars.shop</span>
+            <span class="tat__wert">marketing@<wbr>gastrostars<wbr>.shop</span>
           </span>
           <svg class="tat__pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
         </a>
@@ -403,7 +408,7 @@
           <span class="tat__kreis"><svg class="tat__symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M3.2 12h17.6"/><path d="M12 3.2c4.4 4.8 4.4 12.8 0 17.6-4.4-4.8-4.4-12.8 0-17.6Z"/></svg></span>
           <span class="tat__text">
             <span class="tat__marke">Zum Shop</span>
-            <span class="tat__wert">gastrostars.shop</span>
+            <span class="tat__wert">gastrostars<wbr>.shop</span>
           </span>
           <svg class="tat__pfeil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
         </a>
