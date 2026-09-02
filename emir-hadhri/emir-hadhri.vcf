@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Hadhri;Emir;;;
+FN:Emir Hadhri
+ORG:Die GastroStars GmbH
+TITLE:Marketing-Manager | Online & E-Commerce
+TEL;TYPE=WORK,VOICE:+49 6105 97 888 0
+EMAIL;TYPE=INTERNET,WORK:marketing@gastrostars.shop
+ADR;TYPE=WORK:;;Nordendstraße 8;Mörfelden-Walldorf;;64546;Deutschland
+URL:https://gastrostars.shop
+END:VCARD

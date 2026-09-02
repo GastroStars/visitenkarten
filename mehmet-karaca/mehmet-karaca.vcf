@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Karaca;Mehmet;;;
+FN:Mehmet Karaca
+ORG:Die GastroStars GmbH
+TITLE:Salesmanager
+TEL;TYPE=WORK,VOICE:+49 6105 97 888 0
+EMAIL;TYPE=INTERNET,WORK:sales@gastrostars.shop
+ADR;TYPE=WORK:;;Nordendstraße 8;Mörfelden-Walldorf;;64546;Deutschland
+URL:https://gastrostars.shop
+END:VCARD
