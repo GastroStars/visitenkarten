@@ -57,8 +57,8 @@
     /* Auf dem Home-Bildschirm laeuft die Seite bis unter Statusleiste und
        Home-Indikator. env() haelt die Karte davon frei, ohne im Browser
        Abstand zu verschenken. */
-    padding-top:    max(28px, calc(env(safe-area-inset-top) + 16px));
-    padding-bottom: max(40px, calc(env(safe-area-inset-bottom) + 28px));
+    padding-top:    max(16px, calc(env(safe-area-inset-top) + 10px));
+    padding-bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
     padding-left:   max(18px, env(safe-area-inset-left));
     padding-right:  max(18px, env(safe-area-inset-right));
     overflow: hidden;
@@ -84,12 +84,17 @@
 
   .karte {
     --x: .5;
+    /* Der Faktor kommt aus dem Skript unten und passt die ganze Karte auf die
+       Schirmhoehe. zoom statt transform: es wirkt auf das Layout, deshalb
+       bleibt die Karte mittig und reisst keinen leeren Rand auf. Kennt ein
+       Browser zoom nicht, bleibt es bei 1 und alles ist wie vorher. */
+    zoom: var(--fit, 1);
     position: relative;
     z-index: 1;
     width: 100%;
     max-width: 404px;
     border-radius: 22px;
-    padding: 30px 28px 26px;
+    padding: 22px 24px 18px;
     background: linear-gradient(168deg, var(--karte-hoch) 0%, var(--karte) 44%, var(--karte-tief) 100%);
     border: 1px solid var(--kante);
     box-shadow:
@@ -130,8 +135,8 @@
 
   /* ---------------------------------------------------------- Identität */
 
-  .kopf { display: flex; align-items: center; gap: 13px; }
-  .marke { width: 44px; height: auto; display: block; }
+  .kopf { display: flex; align-items: center; gap: 12px; }
+  .marke { width: 38px; height: auto; display: block; }
   .rolle {
     font-family: var(--schrift-marke);
     font-weight: 600; font-size: 11.5px;
@@ -140,18 +145,18 @@
   }
 
   .name {
-    margin: 20px 0 0;
+    margin: 13px 0 0;
     font-family: var(--schrift-display);
     font-weight: 700;
-    font-size: clamp(34px, 9.2vw, 44px);
+    font-size: clamp(29px, 8.2vw, 39px);
     letter-spacing: -.032em;
     line-height: 1.02;
     text-wrap: balance;
   }
   /* Schwerpunkt, nur wenn die Position einen enthaelt. Er steht zwischen
      Name und Firma und liegt auch in der Helligkeit dazwischen. */
-  .fokus { margin: 9px 0 0; font-size: 15.5px; color: #C6C0C1; }
-  .firma { margin: 8px 0 0; font-size: 16px; color: var(--rauch); }
+  .fokus { margin: 7px 0 0; font-size: 15px; color: #C6C0C1; }
+  .firma { margin: 6px 0 0; font-size: 15.5px; color: var(--rauch); }
   .fokus + .firma { margin-top: 3px; }
 
   .kopf, .name, .fokus, .firma { animation: aufsteigen 620ms cubic-bezier(.16,.84,.34,1) both; }
@@ -169,7 +174,7 @@
   .naht {
     position: relative;
     height: 2px;
-    margin: 24px 0 22px;
+    margin: 15px 0 13px;
     border-radius: 2px;
     background: linear-gradient(90deg,
       rgba(216,10,19,0) 0%, rgba(216,10,19,.5) 12%,
@@ -213,7 +218,7 @@
   .tat {
     position: relative;
     display: flex; align-items: center; gap: 14px;
-    padding: 11px 8px 11px 10px;
+    padding: 8px 8px 8px 10px;
     margin: 0 -8px;
     border-radius: 12px;
     color: inherit; text-decoration: none;
@@ -237,7 +242,7 @@
 
   .tat__kreis {
     flex: none;
-    width: 38px; height: 38px; border-radius: 50%;
+    width: 35px; height: 35px; border-radius: 50%;
     display: grid; place-items: center;
     background: rgba(255,255,255,.055);
     border: 1px solid rgba(255,255,255,.075);
@@ -278,8 +283,8 @@
   /* ------------------------------------------------------------- Speichern */
 
   .speichern {
-    display: flex; flex-direction: column; gap: 15px;
-    margin-top: 22px; padding-top: 20px;
+    display: flex; flex-direction: column; gap: 10px;
+    margin-top: 12px; padding-top: 11px;
     border-top: 1px solid rgba(255,255,255,.07);
     animation: aufsteigen 560ms cubic-bezier(.16,.84,.34,1) 870ms both;
   }
@@ -305,13 +310,13 @@
     letter-spacing: .19em; text-transform: uppercase;
     color: var(--glut-kern);
   }
-  .speichern__text p { margin: 5px 0 0; font-size: 13.5px; line-height: 1.42; color: var(--rauch); }
+  .speichern__text p { margin: 4px 0 0; font-size: 13px; line-height: 1.38; color: var(--rauch); }
 
   /* Der einzige gefuellte Knopf der Karte, und der einzige Ort, an dem das
      Markenrot flaechig auftritt. Alles andere bleibt Stahl. */
   .knopf {
     display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin-top: 16px; padding: 14px 18px;
+    margin-top: 10px; padding: 12px 18px;
     border-radius: 12px;
     background: linear-gradient(135deg, var(--glut-kern) 0%, var(--glut) 54%, #A50810 100%);
     color: #FFFFFF; text-decoration: none;
@@ -330,16 +335,16 @@
   /* ----------------------------------------------------------------- Fuss */
 
   .fuss {
-    margin-top: 24px; padding-top: 18px;
+    margin-top: 12px; padding-top: 10px;
     border-top: 1px solid rgba(255,255,255,.07);
-    display: flex; flex-direction: column; gap: 9px;
+    display: flex; flex-direction: column; gap: 5px;
     animation: aufsteigen 560ms cubic-bezier(.16,.84,.34,1) 940ms both;
   }
-  .wortmarke { width: 150px; height: auto; display: block; opacity: .95; }
+  .wortmarke { width: 128px; height: auto; display: block; opacity: .95; }
   /* Padding und negativer Rand heben sich optisch auf. Der Link sieht aus wie
      eine Textzeile, ist als Fingerziel aber 44 Pixel hoch. */
   .anschrift {
-    margin: -12px -8px; padding: 12px 8px;
+    margin: -11px -8px; padding: 11px 8px;
     min-height: 44px;
     font-size: 13px; color: var(--rauch);
     text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
@@ -350,6 +355,22 @@
   .anschrift:hover { color: var(--asche); }
   .anschrift:focus-visible { outline: 2px solid var(--glut-kern); outline-offset: 3px; }
   .anschrift svg { width: 14px; height: 14px; flex: none; color: var(--glut); }
+
+  /* Sehr flacher Schirm: der Erklaertext ist das Erste, worauf man verzichten
+     kann. "Kontakt speichern" plus QR-Code tragen die Aussage allein. */
+  @media (max-height: 700px) {
+    .speichern__text p { display: none; }
+    /* Die Wortmarke unten wiederholt die Bildmarke oben, und der Firmenname
+       steht als Text darueber. Auf einem flachen Schirm ist das der Platz,
+       der am wenigsten weh tut. */
+    .wortmarke { display: none; }
+    .karte { padding: 14px 20px 12px; }
+    .name { margin-top: 10px; }
+    .naht { margin: 11px 0 10px; }
+    .speichern { margin-top: 11px; padding-top: 10px; }
+    .knopf { margin-top: 9px; }
+    .fuss { margin-top: 11px; padding-top: 9px; }
+  }
 
   @media (max-width: 360px) {
     .karte { padding: 24px 20px 22px; }
@@ -417,7 +438,7 @@
       <div class="speichern">
         <div class="speichern__text">
           <span class="speichern__kopf">Kontakt speichern</span>
-          <p>Vom Gegenüber scannen lassen. Name, Position, Telefon, E-Mail und Anschrift landen vollständig im Adressbuch, ohne App und ohne Internet.</p>
+          <p>Vom Gegenüber scannen lassen. Der vollständige Kontakt landet im Adressbuch, ohne App und ohne Internet.</p>
         </div>
         <div class="qr-plaettchen"><svg class="qr" viewBox="0 0 77 77" role="img" aria-labelledby="qr-fahrettin-boerekci" shape-rendering="crispEdges">
         <title id="qr-fahrettin-boerekci">QR-Code mit den vollstaendigen Kontaktdaten</title>
@@ -441,6 +462,43 @@
 </div>
 
 <script>
+  /* Die Karte soll ohne Scrollen auf den Schirm passen. Statt jede einzelne
+     Zahl an die Viewporthoehe zu haengen, wird einmal nachgemessen und ein
+     Faktor auf die ganze Karte gelegt.
+     Die Untergrenze ist kein Geschmack, sondern die QR-Regel aus dem README,
+     und sie steht je Karte anders: dieser Code hat 77 Module, braucht
+     also mindestens 154 Pixel Breite. Weiter herunter waere ein
+     Code, den die Kamera schlecht liest - dann lieber ein Rest zum Scrollen. */
+  (function () {
+    var karte = document.querySelector('.karte')
+    var szene = document.querySelector('.szene')
+    if (!karte || !szene) return
+    var KLEINSTE = 0.8652
+
+    function einpassen () {
+      // Erst zurueck auf 1, sonst misst man die schon verkleinerte Karte und
+      // der Faktor schaukelt sich bei jedem Aufruf weiter nach unten.
+      karte.style.setProperty('--fit', '1')
+      var polster = getComputedStyle(szene)
+      // window.innerHeight, NICHT documentElement.clientHeight: die Karte hat
+      // keinen Doctype und laeuft im Quirks-Modus, dort ist clientHeight die
+      // Inhaltshoehe. Das Skript haette sich damit selbst gemessen und immer
+      // den Faktor 1 herausbekommen - gemessen am 03.09.2026.
+      var frei = window.innerHeight
+        - parseFloat(polster.paddingTop) - parseFloat(polster.paddingBottom)
+      var hoch = karte.offsetHeight
+      if (!frei || !hoch) return
+      karte.style.setProperty('--fit', Math.min(1, Math.max(KLEINSTE, frei / hoch)).toFixed(4))
+    }
+
+    einpassen()
+    // Die Schriften kommen nachtraeglich ueber das Netz. Wer vorher misst,
+    // misst die Ersatzschrift und bekommt einen Faktor, der nicht passt.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(einpassen)
+    addEventListener('resize', einpassen)
+    addEventListener('orientationchange', einpassen)
+  })();
+
   (function () {
     var karte = document.querySelector('.karte')
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)')
