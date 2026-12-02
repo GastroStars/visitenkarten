@@ -1,0 +1,3 @@
+# vCard 3.0 verlangt CRLF als Zeilenende. Ohne diese Zeile macht core.autocrlf
+# beim Commit LF daraus, live kam die Karte so bis 02.12.2026.
+*.vcf -text
