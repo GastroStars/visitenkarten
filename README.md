@@ -13,6 +13,7 @@ vollstaendige vCard, gescannt landet der Kontakt direkt im Adressbuch.
 | Emir Hadhri | [/emir-hadhri](https://karte.gastrostars.shop/emir-hadhri) |
 | Fahrettin Boerekci | [/fahrettin-boerekci](https://karte.gastrostars.shop/fahrettin-boerekci) |
 | Mehmet Karaca | [/mehmet-karaca](https://karte.gastrostars.shop/mehmet-karaca) |
+| Kristijan Bendjarevic | [/kristijan-bendjarevic](https://karte.gastrostars.shop/kristijan-bendjarevic) |
 
 ## Hinweis
 
