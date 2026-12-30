@@ -9,7 +9,7 @@ vollstaendige vCard, gescannt landet der Kontakt direkt im Adressbuch.
 
 | | |
 |---|---|
-| Edris Wahab | [/edris-wahab](https://karte.gastrostars.shop/edris-wahab) |
+| Edris Wahab | [/edris-wahab](https://karte.gastrostars.shop/edris-wahab), zweite Karte [Privat](https://karte.gastrostars.shop/edris-wahab/#privat) |
 | Emir Hadhri | [/emir-hadhri](https://karte.gastrostars.shop/emir-hadhri) |
 | Fahrettin Boerekci | [/fahrettin-boerekci](https://karte.gastrostars.shop/fahrettin-boerekci) |
 | Mehmet Karaca | [/mehmet-karaca](https://karte.gastrostars.shop/mehmet-karaca) |

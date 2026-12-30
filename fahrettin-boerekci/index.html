@@ -171,13 +171,13 @@
     transition: color 280ms ease, transform 520ms cubic-bezier(.34,1.56,.64,1), filter 280ms ease;
     transition-delay: calc(var(--i) * 90ms + 160ms);
   }
-  .seiten:not([data-seite="0"]) .stern {
+  .seiten[data-seite="1"] .stern {
     color: var(--glut-kern); transform: none;
     filter: drop-shadow(0 0 7px rgba(255,122,47,.55));
   }
   /* Die Naht zuendet erst beim Hinueberwischen und bei jedem Wiederkommen neu. */
-  .seiten[data-seite="0"] .karte--bewerten .naht,
-  .seiten[data-seite="0"] .karte--bewerten .naht__funke { animation: none; opacity: 0; }
+  .seiten:not([data-seite="1"]) .karte--bewerten .naht,
+  .seiten:not([data-seite="1"]) .karte--bewerten .naht__funke { animation: none; opacity: 0; }
   .danke { margin: 0; font-size: 13px; color: var(--rauch); }
 
   /* ---------------------------------------------------------- die Karte */
@@ -695,7 +695,8 @@
     requestAnimationFrame(schleife)
   })();
 
-  /* Wischen zwischen Kontakt und Bewertung. Das Einrasten macht der Browser
+  /* Wischen zwischen den Seiten (Kontakt, bei manchen eine Privat-Karte,
+     Bewertung). Das Einrasten macht der Browser
      (scroll-snap), das Skript zeichnet nur mit: welche Seite gilt, wohin der
      Glutstrich unten gleitet und wie weit sich jede Karte beim Wischen
      wegdreht, wie die zwei Seiten eines Wuerfels. */
@@ -713,10 +714,13 @@
     function zeigen () {
       // Erst alles lesen, dann schreiben: liest man nach dem Schreiben,
       // muss der Browser je Bild einmal zusaetzlich alles neu berechnen.
-      var p = Math.min(1, Math.max(0, seiten.scrollLeft / (seiten.clientWidth || 1)))
-      var a = knoepfe[0], b = knoepfe[1]
-      var links = a.offsetLeft + RAND + (b.offsetLeft - a.offsetLeft) * p
-      var breit = a.offsetWidth - 2 * RAND + (b.offsetWidth - a.offsetWidth) * p
+      var n = knoepfe.length
+      var p = Math.min(n - 1, Math.max(0, seiten.scrollLeft / (seiten.clientWidth || 1)))
+      // Der Strich gleitet zwischen den zwei Worten, zwischen denen man gerade ist.
+      var i0 = Math.min(n - 2, Math.floor(p)), f = p - i0
+      var a = knoepfe[i0], b = knoepfe[i0 + 1]
+      var links = a.offsetLeft + RAND + (b.offsetLeft - a.offsetLeft) * f
+      var breit = a.offsetWidth - 2 * RAND + (b.offsetWidth - a.offsetWidth) * f
       var jetzt = String(Math.round(p))
       if (seiten.getAttribute('data-seite') !== jetzt) {
         seiten.setAttribute('data-seite', jetzt)
@@ -749,16 +753,17 @@
     addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
       angefasst()
-      seiten.scrollTo({ left: (e.key === 'ArrowRight' ? 1 : 0) * seiten.clientWidth, behavior: ruhig ? 'auto' : 'smooth' })
+      var ziel = Math.round(seiten.scrollLeft / (seiten.clientWidth || 1)) + (e.key === 'ArrowRight' ? 1 : -1)
+      seiten.scrollTo({ left: Math.max(0, ziel) * seiten.clientWidth, behavior: ruhig ? 'auto' : 'smooth' })
     })
     seiten.addEventListener('pointerdown', angefasst, { passive: true })
     seiten.addEventListener('touchstart', angefasst, { passive: true })
     seiten.addEventListener('wheel', angefasst, { passive: true })
     seiten.addEventListener('scroll', zeigen, { passive: true })
     addEventListener('resize', zeigen)
-    // Ein Link auf .../#bewerten oeffnet gleich die zweite Seite, der Browser
-    // scrollt dorthin. Dann ist der Stups fehl am Platz.
-    if (location.hash === '#bewerten') angefasst()
+    // Ein Link auf .../#bewerten oder .../#privat oeffnet gleich diese Seite,
+    // der Browser scrollt dorthin. Dann ist der Stups fehl am Platz.
+    if (location.hash === '#bewerten' || location.hash === '#privat') angefasst()
     zeigen()
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(zeigen)
   })()

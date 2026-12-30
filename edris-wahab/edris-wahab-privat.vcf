@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Wahab;Edris;;;
+FN:Edris Wahab
+ORG:Die GastroStars GmbH
+TITLE:Geschäftsführung
+TEL;TYPE=CELL,VOICE:+49 1590 6199898
+EMAIL;TYPE=INTERNET,WORK:info@gastrostars.shop
+ADR;TYPE=WORK:;;Nordendstraße 8;Mörfelden-Walldorf;;64546;Deutschland
+URL:https://gastrostars.shop
+END:VCARD
